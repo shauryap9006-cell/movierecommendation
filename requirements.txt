@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+motor
+pydantic
+python-dotenv
+pandas
+scikit-learn
+anthropic
+httpx
+pymongo
