@@ -74,19 +74,20 @@ const MoodCard: React.FC<MoodCardProps> = ({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: index * 0.05 }}
-      whileHover={{ y: -8, scale: 1.02 }}
-      whileTap={{ scale: 0.98 }}
+      whileHover={{ y: -6, scale: 1.015 }}
+      whileTap={{ scale: 0.985 }}
+      transition={{ type: "spring", stiffness: 400, damping: 25 }}
       onClick={onClick}
       className={cn(
-        "group relative flex min-h-[160px] flex-col justify-between overflow-hidden rounded-3xl border border-white/10 p-6 text-left transition-all duration-500 backdrop-blur-xl shadow-2xl",
-        "bg-black/20 bg-gradient-to-br to-transparent",
+        "group relative flex min-h-[160px] flex-col justify-between overflow-hidden rounded-3xl border border-white/10 p-6 text-left backdrop-blur-sm shadow-xl transition-[border-color,background-color,box-shadow] duration-300 will-change-transform",
+        "bg-black/40 bg-gradient-to-br to-transparent hover:border-white/20",
         gradientClasses,
         className
       )}
     >
-      {/* Intense glow matched to badge color */}
+      {/* Intense glow matched to badge color - Optimized with opacity only */}
       <div 
-        className="absolute -inset-1 opacity-0 group-hover:opacity-30 transition-opacity duration-500 blur-3xl pointer-events-none"
+        className="absolute -inset-1 opacity-0 group-hover:opacity-20 transition-opacity duration-700 blur-2xl pointer-events-none"
         style={{ backgroundColor: badgeColor }}
       />
 
@@ -94,7 +95,7 @@ const MoodCard: React.FC<MoodCardProps> = ({
       <div className="relative z-10 flex h-full flex-col justify-between">
         <div className="space-y-4">
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white/90 border border-white/10 backdrop-blur-md w-fit">
+          <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white/90 border border-white/10 w-fit">
             <span 
               className="h-2 w-2 rounded-full shadow-[0_0_8px_rgba(255,255,255,0.5)]" 
               style={{ backgroundColor: badgeColor }}

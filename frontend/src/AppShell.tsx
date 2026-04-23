@@ -11,6 +11,7 @@ import { GradientCard } from './components/ui/gradient-card';
 import DiscoveryDock from './components/DiscoveryDock';
 import Navbar from './components/Navbar';
 import FavoritesPanel from './components/FavoritesPanel';
+import Preloader from './components/Preloader';
 import { apiService } from './services/api';
 
 import type { Movie } from './types';
@@ -94,6 +95,8 @@ function AppShell() {
   const [selectedMovieForDetail, setSelectedMovieForDetail] = useState<Movie | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [showMoodPicker, setShowMoodPicker] = useState(false);
+  const [preloaderActive, setPreloaderActive] = useState(true);
+  const [appVisible, setAppVisible] = useState(false);
 
 
   const homeSceneRef = useRef<HTMLDivElement | null>(null);
@@ -234,8 +237,23 @@ function AppShell() {
       : 'Same recommendation engine, reduced visual noise.';
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden pb-16">
+    <>
+      <AnimatePresence>
+        {preloaderActive && (
+          <Preloader 
+            onSplitStart={() => setAppVisible(true)}
+            onComplete={() => setPreloaderActive(false)}
+          />
+        )}
+      </AnimatePresence>
+
       <UnicornBackground />
+      <motion.div 
+        className="relative min-h-screen overflow-x-hidden pb-16"
+        initial={{ opacity: 0, scale: 0.98 }}
+        animate={{ opacity: appVisible ? 1 : 0, scale: appVisible ? 1 : 0.98 }}
+        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      >
       <Navbar onNavigateHome={navigateHome} onNavigateFavorites={() => setView('favorites')} />
 
 
@@ -384,7 +402,7 @@ function AppShell() {
                   </p>
                 </div>
               ) : movies.length > 0 ? (
-                <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+                <div className="grid gap-5 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
                   {movies.map((movie, index) => (
                     <MovieCard
                       key={movie.tmdb_id ?? index}
@@ -430,7 +448,8 @@ function AppShell() {
         onFavouriteToggle={() => {}}
         onShare={handleShare}
       />
-    </div>
+      </motion.div>
+    </>
   );
 }
 

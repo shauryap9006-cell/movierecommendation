@@ -46,20 +46,26 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigateHome, onNavigateFavorites }) 
           initial={{ opacity: 0, y: -20, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-          className="relative flex w-full max-w-6xl items-center justify-between px-6 py-1.5 rounded-2xl liquid-glass-shadow bg-transparent backdrop-blur-2xl border border-white/10"
+          className="relative flex w-full max-w-6xl items-center justify-between pl-3 pr-6 py-1.5 rounded-2xl liquid-glass-shadow bg-transparent backdrop-blur-2xl border border-white/10"
         >
           {/* Liquid Glass Background Layers */}
           <div className="liquid-layer-pro" />
-          
+
           {/* Logo / Home */}
           <button
             onClick={onNavigateHome}
-            className="relative z-10 group flex items-center gap-3 pl-2 pr-4 h-11 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition-all duration-500"
+            className="relative z-10 group flex items-center pl-1.5 pr-4 py-2 rounded-[20px] bg-[#0f141a] shadow-[0_10px_30px_rgba(0,0,0,0.6),inset_0_0_0.5px_rgba(255,255,255,0.05)] transition-all duration-500 hover:scale-[1.02] active:scale-95"
           >
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-orange-500 shadow-[0_0_15px_rgba(245,158,11,0.3)] transition-transform group-hover:scale-110 group-hover:rotate-3">
-              <Film className="h-4 w-4 text-black" strokeWidth={2.5} />
+            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0c1117] shadow-[inset_0_0_10px_rgba(255,255,255,0.03)] mr-3 transition-transform duration-500 group-hover:scale-110">
+              <div 
+                className="w-3 h-3" 
+                style={{ 
+                  background: 'linear-gradient(135deg, #ff8c00, #ffb300)',
+                  clipPath: 'polygon(0 0, 100% 50%, 0 100%)'
+                }} 
+              />
             </div>
-            <span className="text-sm font-bold tracking-tight text-white/90">MoodFlick</span>
+            <span className="text-base font-medium tracking-wide text-[#d1d5db] font-['Inter',sans-serif]">MoodFlick</span>
           </button>
 
 

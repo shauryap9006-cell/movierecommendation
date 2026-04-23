@@ -267,7 +267,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee, .shimmer, .shimmer-pulse::after {
+
+  .marquee,
+  .shimmer,
+  .shimmer-pulse::after {
     animation: none !important;
     transition: none !important;
   }
@@ -281,12 +284,20 @@
 }
 
 @keyframes spin {
-  to { --a: 360deg; }
+  to {
+    --a: 360deg;
+  }
 }
 
 @keyframes sweep {
-  0% { transform: translateX(-150%) skewX(-25deg); }
-  25%, 100% { transform: translateX(150%) skewX(-25deg); }
+  0% {
+    transform: translateX(-150%) skewX(-25deg);
+  }
+
+  25%,
+  100% {
+    transform: translateX(150%) skewX(-25deg);
+  }
 }
 
 .glass-nav-pro {
@@ -295,7 +306,7 @@
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 
+  box-shadow:
     0 4px 24px -1px rgba(0, 0, 0, 0.4),
     0 0 0 1px rgba(255, 255, 255, 0.05),
     inset 0 1px 1px rgba(255, 255, 255, 0.1);
@@ -307,10 +318,8 @@
   inset: -1px;
   border-radius: inherit;
   padding: 1px;
-  background: conic-gradient(
-    from var(--a, 0deg),
-    #ff9a9e, #fad0c4, #ffecd2, #a1c4fd, #c2e9fb, #ff9a9e
-  );
+  background: conic-gradient(from var(--a, 0deg),
+      #ff9a9e, #fad0c4, #ffecd2, #a1c4fd, #c2e9fb, #ff9a9e);
   animation: spin 8s linear infinite;
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   mask-composite: exclude;
@@ -336,14 +345,12 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.08),
-    rgba(255, 255, 255, 0.2),
-    rgba(255, 255, 255, 0.08),
-    transparent
-  );
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.08),
+      rgba(255, 255, 255, 0.2),
+      rgba(255, 255, 255, 0.08),
+      transparent);
   animation: sweep 6s infinite cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -354,7 +361,7 @@
   z-index: 0;
   border-radius: inherit;
   filter: url(#heavy-liquid);
-  background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 100%);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, transparent 100%);
   opacity: 0.6;
 }
 
@@ -364,7 +371,7 @@
   backdrop-filter: blur(20px) saturate(160%);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 
+  box-shadow:
     0 8px 32px -4px rgba(0, 0, 0, 0.5),
     inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
   isolation: isolate;
@@ -376,14 +383,12 @@
   pointer-events: none;
   z-index: -1;
   filter: url(#liquid-glass-filter);
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.05),
-    rgba(255, 255, 255, 0.08),
-    rgba(255, 255, 255, 0.05),
-    transparent
-  );
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.05),
+      rgba(255, 255, 255, 0.08),
+      rgba(255, 255, 255, 0.05),
+      transparent);
   opacity: 0.6;
 }
 
@@ -403,21 +408,19 @@
   left: 0;
   width: 200%;
   height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0),
-    rgba(255, 255, 255, 0.15),
-    rgba(255, 255, 255, 0),
-    transparent
-  );
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0),
+      rgba(255, 255, 255, 0.15),
+      rgba(255, 255, 255, 0),
+      transparent);
   transform: translateX(-100%) skewX(-20deg);
   animation: sweep 8s infinite cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Ultra Liquid Glass Effect - Clearer Version */
 .liquid-glass-shadow {
-  box-shadow: 
+  box-shadow:
     0 4px 24px -1px rgba(0, 0, 0, 0.2),
     inset 0 1px 1px rgba(255, 255, 255, 0.1),
     inset 3px 3px 6px -3px rgba(255, 255, 255, 0.05),
@@ -425,7 +428,7 @@
 }
 
 .dark .liquid-glass-shadow {
-  box-shadow: 
+  box-shadow:
     0 4px 24px -1px rgba(0, 0, 0, 0.4),
     inset 0 1px 1px rgba(255, 255, 255, 0.1),
     inset 2px 2px 4px -2px rgba(255, 255, 255, 0.05),
